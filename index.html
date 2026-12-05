@@ -4,23 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cổng Tra Cứu Nề Nếp & Thi Đua - THPT Thu Xà</title>
+  <meta name="theme-color" content="#263a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nề Nếp Thu Xà">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style_edtech.css">
- <meta name="theme-color" content="#263a8a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ne Nep TXa">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+  <style>
+    :root { --header-h: 61px; }
+    .sticky-nav { top: var(--header-h); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .print-title { display: block !important; }
+    }
+  </style>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  </script>
 </head>
-<script>
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-</script>
 <body class="min-h-screen flex flex-col antialiased bg-slate-50">
   <!-- Header -->
-  <header class="bg-blue-900 text-white shadow-md sticky top-0 z-50 no-print">
+  <header id="site-header" class="bg-blue-900 text-white shadow-md sticky top-0 z-50 no-print">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
       <div class="flex items-center gap-3">
         <div class="bg-blue-800 p-2 rounded-xl shadow-inner border border-blue-700">
@@ -34,50 +44,16 @@
           <p class="text-xs text-blue-200">Theo dõi điểm thi đua & nề nếp học sinh năm học 2026-2027</p>
         </div>
       </div>
-      
+
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 bg-blue-950/70 px-3 py-1.5 rounded-lg border border-blue-800">
-          <label class="text-xs font-bold text-amber-300">TUẦN:</label>
+          <label for="select-week" class="text-xs font-bold text-amber-300">TUẦN:</label>
           <select id="select-week" onchange="changeWeek(this.value)" class="text-xs bg-blue-900 text-white font-bold px-2 py-0.5 rounded border border-blue-700 focus:outline-none focus:ring-1 focus:ring-amber-400">
-            <option value="1">Tuần 1 (HK1)</option>
-            <option value="2">Tuần 2 (HK1)</option>
-            <option value="3">Tuần 3 (HK1)</option>
-            <option value="4">Tuần 4 (HK1)</option>
-            <option value="5">Tuần 5 (HK1)</option>
-            <option value="6" selected>Tuần 6 (HK1)</option>
-            <option value="7">Tuần 7 (HK1)</option>
-            <option value="8">Tuần 8 (HK1)</option>
-            <option value="9">Tuần 9 (HK1)</option>
-            <option value="10">Tuần 10 (HK1)</option>
-            <option value="11">Tuần 11 (HK1)</option>
-            <option value="12">Tuần 12 (HK1)</option>
-            <option value="13">Tuần 13 (HK1)</option>
-            <option value="14">Tuần 14 (HK1)</option>
-            <option value="15">Tuần 15 (HK1)</option>
-            <option value="16">Tuần 16 (HK1)</option>
-            <option value="17">Tuần 17 (HK1)</option>
-            <option value="18">Tuần 18 (HK1)</option>
-            <option value="19">Tuần 19 (HK2)</option>
-            <option value="20">Tuần 20 (HK2)</option>
-            <option value="21">Tuần 21 (HK2)</option>
-            <option value="22">Tuần 22 (HK2)</option>
-            <option value="23">Tuần 23 (HK2)</option>
-            <option value="24">Tuần 24 (HK2)</option>
-            <option value="25">Tuần 25 (HK2)</option>
-            <option value="26">Tuần 26 (HK2)</option>
-            <option value="27">Tuần 27 (HK2)</option>
-            <option value="28">Tuần 28 (HK2)</option>
-            <option value="29">Tuần 29 (HK2)</option>
-            <option value="30">Tuần 30 (HK2)</option>
-            <option value="31">Tuần 31 (HK2)</option>
-            <option value="32">Tuần 32 (HK2)</option>
-            <option value="33">Tuần 33 (HK2)</option>
-            <option value="34">Tuần 34 (HK2)</option>
-            <option value="35">Tuần 35 (HK2)</option>
+            <!-- Sinh bằng JS: Tuần 6 → 35 -->
           </select>
         </div>
 
-        <button onclick="fetchFromGoogleSheets(true)" class="text-xs bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-medium shadow-sm">
+        <button onclick="fetchFromGoogleSheets()" class="text-xs bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-medium shadow-sm">
           <i class="fa-solid fa-arrows-rotate" id="sync-spin"></i> Cập Nhật
         </button>
 
@@ -89,12 +65,12 @@
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="bg-white border-b border-slate-200 shadow-sm no-print sticky top-[61px] z-40">
-    <div class="max-w-7xl mx-auto px-4 flex space-x-2">
-      <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn px-5 py-3 font-semibold text-xs md:text-sm border-b-2 border-blue-900 text-blue-900 flex items-center gap-2 transition">
-        <i class="fa-solid fa-trophy text-amber-500 text-base"></i> Bảng Vàng & Tổng Quan Thi Đua
+  <nav class="bg-white border-b border-slate-200 shadow-sm no-print sticky sticky-nav z-40">
+    <div class="max-w-7xl mx-auto px-4 flex space-x-2 overflow-x-auto">
+      <button onclick="switchTab('tab-overview')" id="btn-tab-overview" class="tab-btn whitespace-nowrap px-5 py-3 font-semibold text-xs md:text-sm border-b-2 border-blue-900 text-blue-900 flex items-center gap-2 transition">
+        <i class="fa-solid fa-trophy text-amber-500 text-base"></i> 1. Bảng Vàng & Tổng Quan Thi Đua
       </button>
-      <button onclick="switchTab('tab-class-detail')" id="btn-tab-class-detail" class="tab-btn px-5 py-3 font-medium text-xs md:text-sm text-slate-500 hover:text-blue-900 border-b-2 border-transparent flex items-center gap-2 transition">
+      <button onclick="switchTab('tab-class-detail')" id="btn-tab-class-detail" class="tab-btn whitespace-nowrap px-5 py-3 font-medium text-xs md:text-sm text-slate-500 hover:text-blue-900 border-b-2 border-transparent flex items-center gap-2 transition">
         <i class="fa-solid fa-id-card-clip text-blue-600 text-base"></i> 2. Hồ Sơ Nề Nếp Từng Lớp
       </button>
     </div>
@@ -102,6 +78,9 @@
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto p-4 md:p-6 space-y-6 flex-1 w-full">
+
+    <!-- Thông báo trạng thái dữ liệu -->
+    <div id="data-status" class="text-xs text-slate-500 flex items-center gap-2 no-print"></div>
 
     <!-- TAB 1: TỔNG QUAN -->
     <section id="tab-overview" class="tab-pane space-y-6">
@@ -118,8 +97,8 @@
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
           <div>
             <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Lượt vi phạm tuần</p>
-            <p class="text-2xl font-extrabold text-rose-600 mt-1" id="stat-total-incidents">0 LƯỢT</p>
-            <p class="text-xs text-rose-500 mt-0.5 font-medium">Được ghi nhận công khai</p>
+            <p class="text-2xl font-extrabold text-rose-600 mt-1" id="stat-total-incidents">—</p>
+            <p class="text-xs text-rose-500 mt-0.5 font-medium">Không tính lượt được cộng điểm</p>
           </div>
           <div class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
         </div>
@@ -127,7 +106,7 @@
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
           <div>
             <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Chuyên cần vắng</p>
-            <p class="text-2xl font-extrabold text-amber-600 mt-1" id="stat-total-absent">0 BUỔI</p>
+            <p class="text-2xl font-extrabold text-amber-600 mt-1" id="stat-total-absent">—</p>
             <p class="text-xs text-amber-600 mt-0.5 font-medium">Có phép & Không phép</p>
           </div>
           <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 text-xl"><i class="fa-solid fa-user-clock"></i></div>
@@ -136,24 +115,24 @@
         <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
           <div>
             <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Điểm TB toàn trường</p>
-            <p class="text-2xl font-extrabold text-emerald-600 mt-1" id="stat-avg-score">10 / 10</p>
-            <p class="text-xs text-emerald-600 mt-0.5 font-medium">Đánh giá chung: Nề nếp Tốt</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1" id="stat-avg-score">—</p>
+            <p class="text-xs text-emerald-600 mt-0.5 font-medium" id="stat-avg-label">Thang 10 (= tổng điểm ÷ 32)</p>
           </div>
           <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 text-xl"><i class="fa-solid fa-chart-line"></i></div>
         </div>
       </div>
 
-      <!-- Bảng xếp hạng toàn trường -->
+      <!-- Bảng xếp hạng -->
       <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
           <div>
             <h2 class="text-base md:text-lg font-bold text-blue-950 flex items-center gap-2">
-              <i class="fa-solid fa-medal text-amber-500"></i> BẢNG XẾP HẠNG THI ĐUA NỀ NẾP <span id="label-current-week-title" class="text-blue-600">TUẦN 6</span>
+              <i class="fa-solid fa-medal text-amber-500"></i> BẢNG XẾP HẠNG THI ĐUA NỀ NẾP <span id="label-current-week-title" class="text-blue-600">TUẦN</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Điểm chuẩn: 320 điểm | Đồng bộ chuẩn xác 100% từ Google Sheets</p>
+            <p class="text-xs text-slate-500 mt-0.5">Điểm chuẩn: 320 điểm/tuần · SĐB = Sổ đầu bài · Dữ liệu lấy từ Google Sheets</p>
           </div>
           <div class="flex items-center gap-2 no-print">
-            <span class="text-xs font-semibold text-slate-600">Lọc khối lớp:</span>
+            <label for="filter-khoi" class="text-xs font-semibold text-slate-600">Lọc Khối Lớp:</label>
             <select id="filter-khoi" onchange="renderRankingTable()" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none">
               <option value="ALL">Toàn Trường (30 lớp)</option>
               <option value="10">Khối 10 (11 lớp)</option>
@@ -169,14 +148,14 @@
               <tr class="border-b border-slate-200 bg-slate-50">
                 <th class="py-3 px-3 text-center w-12">STT</th>
                 <th class="py-3 px-3 text-center w-14">Khối</th>
-                <th class="py-3 px-4 text-left">Chi Đoàn / Lớp</th>
-                <th class="py-3 px-2 text-center">Trừ SĐB</th>
+                <th class="py-3 px-4 text-left">Lớp</th>
+                <th class="py-3 px-2 text-center" title="Sổ đầu bài">Trừ SĐB</th>
                 <th class="py-3 px-2 text-center">Trừ Vắng</th>
                 <th class="py-3 px-2 text-center">Trừ Cờ Đỏ</th>
                 <th class="py-3 px-2 text-center">Trừ Giám Thị</th>
                 <th class="py-3 px-2 text-center">Điểm cộng</th>
                 <th class="py-3 px-3 text-center font-bold bg-blue-900 text-amber-300">Tổng điểm</th>
-                <th class="py-3 px-3 text-center font-bold text-emerald-700">Xếp hạng theo khối</th>
+                <th class="py-3 px-3 text-center font-bold text-emerald-700">Hạng trong khối</th>
               </tr>
             </thead>
             <tbody id="ranking-tbody" class="divide-y divide-slate-100">
@@ -198,39 +177,34 @@
             <p class="text-xs text-slate-500 mt-0.5">Xem chi tiết các lỗi vi phạm và điểm số tổng hợp của lớp</p>
           </div>
           <div class="flex items-center gap-2">
-            <label class="text-xs font-bold text-slate-700">Chọn Lớp Cần Tra Cứu:</label>
-            <select id="select-class-lookup" onchange="renderClassDetailView(this.value)" class="text-xs border-2 border-blue-700 font-bold text-blue-950 rounded-xl px-3 py-1.5 bg-blue-50 focus:outline-none">
-              <!-- Render 30 lớp -->
-            </select>
+            <label for="select-class-lookup" class="text-xs font-bold text-slate-700">Chọn Lớp Cần Tra Cứu:</label>
+            <select id="select-class-lookup" onchange="onClassChange(this.value)" class="text-xs border-2 border-blue-700 font-bold text-blue-950 rounded-xl px-3 py-1.5 bg-blue-50 focus:outline-none"></select>
+            <button onclick="copyClassLink()" class="no-print text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white hover:bg-slate-50 font-medium" title="Sao chép đường dẫn để gửi phụ huynh">
+              <i class="fa-solid fa-link"></i> <span id="copy-link-label">Sao chép link</span>
+            </button>
           </div>
         </div>
 
-        <!-- Thống kê nhanh -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-5" id="class-summary-cards">
-          <!-- Render by JS -->
-        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-5" id="class-summary-cards"></div>
 
-        <!-- Chi tiết vi phạm -->
         <div class="space-y-3">
           <h3 class="text-xs md:text-sm font-bold text-blue-950 flex items-center gap-2">
-            <i class="fa-solid fa-list-check text-rose-500"></i> CHI TIẾT CÁC SỰ VIỆC GHI NHẬN TRONG <span id="label-current-week-sub">TUẦN 6</span>
+            <i class="fa-solid fa-list-check text-rose-500"></i> CHI TIẾT CÁC SỰ VIỆC GHI NHẬN TRONG <span id="label-current-week-sub">TUẦN</span>
           </h3>
           <div class="overflow-x-auto border rounded-xl">
             <table class="w-full text-left text-xs border-collapse">
               <thead>
                 <tr class="bg-slate-50">
-                  <th class="py-2.5 px-3">Ngày Vi Phạm</th>
+                  <th class="py-2.5 px-3">Ngày</th>
                   <th class="py-2.5 px-3">Thứ - Buổi</th>
-                  <th class="py-2.5 px-3">Học Sinh Vi Phạm</th>
-                  <th class="py-2.5 px-3">Nội Dung Vi Phạm</th>
+                  <th class="py-2.5 px-3">Học Sinh</th>
+                  <th class="py-2.5 px-3">Nội Dung</th>
                   <th class="py-2.5 px-3">Nguồn Ghi</th>
                   <th class="py-2.5 px-3 text-center">Điểm Trừ/Cộng</th>
                   <th class="py-2.5 px-3">Ghi Chú Minh Chứng</th>
                 </tr>
               </thead>
-              <tbody id="class-incidents-tbody" class="divide-y divide-slate-100">
-                <!-- Render chi tiết lỗi -->
-              </tbody>
+              <tbody id="class-incidents-tbody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
@@ -239,6 +213,21 @@
   </main>
 
   <script>
+    // ===================== CẤU HÌNH =====================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxXfQJScsrKMDT59C35ZKHRUMYAHD4nXKiYMwhEdA6bEah_8tpqphqlxtSneZ6caSaNWw/exec";
+
+    // Tuần bắt đầu theo dõi và tuần cuối năm học
+    const TUAN_DAU = 6;
+    const TUAN_CUOI = 35;
+    const TUAN_CUOI_HK1 = 18;
+
+    // Ngày THỨ HAI của Tuần 6 (năm-tháng-ngày). Trang dùng ngày này để tự mở đúng tuần hiện tại.
+    // Nếu trang mở lệch 1 tuần, chỉ cần sửa ngày này.
+    const NGAY_THU_HAI_TUAN_DAU = '2026-10-12';
+
+    const BASE_POINTS = 320;
+    const HE_SO_THANG_10 = 32;  // 320 điểm = 10 điểm
+
     const CLASSES = [
       { name: '10A1', khoi: '10', ss: 41 }, { name: '10A2', khoi: '10', ss: 41 },
       { name: '10A3', khoi: '10', ss: 42 }, { name: '10A4', khoi: '10', ss: 41 },
@@ -258,11 +247,25 @@
       { name: '12C11', khoi: '12', ss: 39 }, { name: '12C12', khoi: '12', ss: 38 }
     ];
 
-    let currentWeek = 6;
-    let API_URL = "https://script.google.com/macros/s/AKfycbxXfQJScsrKMDT59C35ZKHRUMYAHD4nXKiYMwhEdA6bEah_8tpqphqlxtSneZ6caSaNWw/exec";
-
+    // ===================== TRẠNG THÁI =====================
+    let currentWeek = TUAN_DAU;
     let incidents = [];
-    let scoresMapData = {};
+    let dataLoaded = false;
+    let reqId = 0;
+    let cachedScores = null;
+
+    // ===================== TIỆN ÍCH =====================
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = s => String(s ?? '').trim().toUpperCase();
+    const lower = s => String(s ?? '').toLowerCase();
+    const $ = id => document.getElementById(id);
+
+    function tuanHienTai() {
+      const start = new Date(NGAY_THU_HAI_TUAN_DAU + 'T00:00:00');
+      const diff = Math.floor((Date.now() - start.getTime()) / (7 * 24 * 3600 * 1000));
+      return Math.min(TUAN_CUOI, Math.max(TUAN_DAU, TUAN_DAU + diff));
+    }
 
     function formatDateVN(dateVal) {
       if (!dateVal) return '-';
@@ -270,259 +273,281 @@
       if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)) return str;
       const d = new Date(str);
       if (isNaN(d.getTime())) return str;
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = d.getFullYear();
-      return `${day}/${month}/${year}`;
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} ${formatDateVN(d.toISOString())}`;
+    }
+
+    // Phân loại một sự việc
+    function phanLoai(i) {
+      const src = norm(i.source);
+      const cat = lower(i.category);
+      const raw = Number(i.points) || 0;
+      if (raw > 0) return 'CONG';
+      if (src.includes('CHUYÊN CẦN') || cat.includes('vắng')) return 'VANG';
+      if (src.includes('SỔ ĐẦU BÀI') || src.includes('SĐB')) return 'SDB';
+      if (src.includes('CỜ ĐỎ')) return 'CODO';
+      return 'GT';
+    }
+    function laVangKhongPhep(i) {
+      const cat = lower(i.category);
+      return cat.includes('không phép') || /\bkp\b/.test(cat);
+    }
+
+    // ===================== BỘ NHỚ ĐỆM =====================
+    const cacheKey = w => 'nenep_tuan_' + w;
+    function readCache(w) {
+      try { return JSON.parse(localStorage.getItem(cacheKey(w))); } catch (e) { return null; }
+    }
+    function writeCache(w, data) {
+      try { localStorage.setItem(cacheKey(w), JSON.stringify({ t: Date.now(), incidents: data })); } catch (e) {}
+    }
+
+    function setStatus(html) { $('data-status').innerHTML = html; }
+
+    // ===================== KHỞI TẠO =====================
+    function initWeekDropdown() {
+      let html = '';
+      for (let w = TUAN_DAU; w <= TUAN_CUOI; w++) {
+        html += `<option value="${w}">Tuần ${w} (${w <= TUAN_CUOI_HK1 ? 'HK1' : 'HK2'})</option>`;
+      }
+      $('select-week').innerHTML = html;
     }
 
     function initClassDropdown() {
-      const selClass = document.getElementById('select-class-lookup');
-      if (selClass) {
-        selClass.innerHTML = CLASSES.map(c => `<option value="${c.name}">Lớp ${c.name} (Khối ${c.khoi})</option>`).join('');
-      }
+      $('select-class-lookup').innerHTML = CLASSES.map(c => `<option value="${c.name}">Lớp ${c.name} (Khối ${c.khoi})</option>`).join('');
+    }
+
+    function updateWeekLabels() {
+      $('label-current-week-title').innerText = 'TUẦN ' + currentWeek;
+      $('label-current-week-sub').innerText = 'TUẦN ' + currentWeek;
+      $('select-week').value = currentWeek;
+    }
+
+    function updateUrl() {
+      const p = new URLSearchParams();
+      p.set('tuan', currentWeek);
+      if (!$('tab-class-detail').classList.contains('hidden')) p.set('lop', $('select-class-lookup').value);
+      history.replaceState(null, '', '?' + p.toString());
     }
 
     function changeWeek(val) {
       currentWeek = Number(val);
-      document.getElementById('label-current-week-title').innerText = "TUẦN " + currentWeek;
-      document.getElementById('label-current-week-sub').innerText = "TUẦN " + currentWeek;
-      fetchFromGoogleSheets(true);
+      updateWeekLabels();
+      updateUrl();
+      fetchFromGoogleSheets();
     }
 
-    async function fetchFromGoogleSheets(forceRefresh = false) {
-      const spin = document.getElementById('sync-spin');
-      if (spin) spin.classList.add('fa-spin');
+    // ===================== TẢI DỮ LIỆU =====================
+    async function fetchFromGoogleSheets() {
+      const my = ++reqId;
+      const week = currentWeek;
+      const spin = $('sync-spin');
+      spin && spin.classList.add('fa-spin');
 
-      const tbody = document.getElementById('ranking-tbody');
-      if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 text-blue-600 font-medium"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Đang tải dữ liệu thi đua...</td></tr>`;
+      // Hiện ngay dữ liệu đã lưu (nếu có) trong lúc chờ API
+      const cached = readCache(week);
+      if (cached && Array.isArray(cached.incidents)) {
+        incidents = cached.incidents;
+        dataLoaded = true;
+        refreshAllViews();
+        setStatus(`<i class="fa-solid fa-spinner fa-spin text-blue-600"></i> Đang cập nhật… (đang hiện dữ liệu lúc ${formatTime(cached.t)})`);
+      } else {
+        dataLoaded = false;
+        incidents = [];
+        $('ranking-tbody').innerHTML = `<tr><td colspan="10" class="text-center py-8 text-blue-600 font-medium"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Đang tải dữ liệu thi đua...</td></tr>`;
+        resetStats();
+        setStatus('');
       }
 
       try {
-        const res = await fetch(`${API_URL}?week=${currentWeek}`);
+        const res = await fetch(`${API_URL}?week=${week}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Máy chủ trả lỗi ' + res.status);
         const textRes = await res.text();
-        
         let data;
-        try {
-          data = JSON.parse(textRes);
-        } catch (e) {
-          console.error("Dữ liệu trả về không phải JSON chuẩn:", textRes);
-          throw new Error("Phản hồi từ Google Apps Script không hợp lệ.");
-        }
+        try { data = JSON.parse(textRes); }
+        catch (e) { console.error('Phản hồi không phải JSON:', textRes); throw new Error('Phản hồi từ Google Apps Script không hợp lệ'); }
 
-        if (data.status === 'success') {
-          scoresMapData = data.scoresMap || {};
-          incidents = data.incidents || [];
-          refreshAllViews();
-        } else {
-          throw new Error(data.message || "Lỗi dữ liệu từ Server");
-        }
+        if (my !== reqId) return; // Đã có yêu cầu mới hơn (đổi tuần) → bỏ kết quả này
+        if (data.status !== 'success') throw new Error(data.message || 'Lỗi dữ liệu từ máy chủ');
+
+        incidents = (data.incidents || []).filter(i => Number(i.week) === week);
+        dataLoaded = true;
+        writeCache(week, incidents);
+        refreshAllViews();
+        setStatus(`<i class="fa-solid fa-circle-check text-emerald-600"></i> Cập nhật lúc ${formatTime(Date.now())}`);
       } catch (err) {
-        console.error("Lỗi kết nối API:", err);
-        if (tbody) {
-          tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 text-rose-500 font-medium"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Lỗi kết nối API: ${err.message}.</td></tr>`;
+        if (my !== reqId) return;
+        console.error('Lỗi kết nối API:', err);
+        if (dataLoaded) {
+          setStatus(`<i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Không cập nhật được (${esc(err.message)}). Đang hiện dữ liệu lưu lúc ${formatTime(cached.t)}. <button onclick="fetchFromGoogleSheets()" class="underline text-blue-700 font-semibold">Thử lại</button>`);
+        } else {
+          resetStats();
+          $('ranking-tbody').innerHTML = `<tr><td colspan="10" class="text-center py-8 text-rose-500 font-medium"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Không tải được dữ liệu: ${esc(err.message)}. <button onclick="fetchFromGoogleSheets()" class="underline text-blue-700 font-semibold ml-1">Thử lại</button></td></tr>`;
+          $('class-summary-cards').innerHTML = '';
+          $('class-incidents-tbody').innerHTML = `<tr><td colspan="7" class="text-center py-6 text-rose-500">Chưa tải được dữ liệu.</td></tr>`;
+          setStatus('');
         }
       } finally {
-        if (spin) spin.classList.remove('fa-spin');
+        if (my === reqId) spin && spin.classList.remove('fa-spin');
       }
     }
 
-    function getCalculatedScoresWithRanks() {
-      const BASE_POINTS = 320;
-      let scores = CLASSES.map(cls => {
-        const sheetData = scoresMapData[cls.name] || {
-          coDoMinus: 0, sdbMinus: 0, vangMinus: 0, rewardPlus: 0,
-          totalScore: BASE_POINTS, avgScore: 10, rankInKhoi: 1
-        };
+    function resetStats() {
+      $('stat-total-incidents').innerText = '—';
+      $('stat-total-absent').innerText = '—';
+      $('stat-avg-score').innerText = '—';
+      $('stat-avg-label').innerText = 'Thang 10 (= tổng điểm ÷ 32)';
+    }
 
-        // Tính trực tiếp điểm trừ từ danh sách sự việc vi phạm để đối soát
-        let calcSdb = 0;
-        let calcCoDo = 0;
-        let calcVang = 0;
-        let calcGT = 0;
-
-        const classIncidents = incidents.filter(i => i.lop && i.lop.trim().toUpperCase() === cls.name.trim().toUpperCase() && Number(i.week) === currentWeek);
-        
-       let calcReward = 0;
-classIncidents.forEach(i => {
-  const src = (i.source || "").toUpperCase();
-  const raw = Number(i.points) || 0;
-  const pts = Math.abs(raw);
-  const catNote = ((i.category || "") + " " + (i.note || "")).toLowerCase();
-
-  if (raw > 0) { calcReward += pts; return; }   // điểm cộng, không tính vào điểm trừ
-
-  if (catNote.includes("vắng")) calcVang += pts;
-  else if (src.includes("SỔ ĐẦU BÀI") || src.includes("SĐB")) calcSdb += pts;
-  else if (src.includes("CỜ ĐỎ")) calcCoDo += pts;
-  else calcGT += pts;   // GIÁM THỊ và mọi nguồn khác — trước đây bị bỏ sót
-});
-
-let coDo = calcCoDo, sdb = calcSdb, vang = calcVang, gt = calcGT, reward = calcReward;
-let total = BASE_POINTS - coDo - sdb - vang - gt + reward;
-let avg = Number((total / 32).toFixed(2));
-
-        return {
-          ...cls,
-          coDoMinus: coDo,
-          sdbMinus: sdb,
-          vangMinus: vang,
-          gtMinus: gt,
-          absentCount: classIncidents.filter(i => ((i.category || "") + " " + (i.note || "")).toLowerCase().includes("vắng")).length,
-          rewardPlus: reward,
-          totalScore: total,
-          avgScore: avg,
-          //rankInKhoi: Math.round(Number(sheetData.rankInKhoi) || 1)
-         // rankInKhoi: parseInt(sheetData.rankInKhoi || 1, 10)
-           rankInKhoi: 1
-        };
+    // ===================== TÍNH ĐIỂM =====================
+    function computeScores() {
+      const byClass = {};
+      incidents.forEach(i => {
+        const k = norm(i.lop);
+        (byClass[k] = byClass[k] || []).push(i);
       });
-         // TÍNH TOÁN VÀ ĐÈ LẠI XẾP HẠNG TRONG TỪNG KHỐI (10, 11, 12)
-      ['10', '11', '12'].forEach(kh => {
-        const khoiClasses = scores.filter(c => c.khoi === kh);
-        khoiClasses.sort((a, b) => b.totalScore - a.totalScore);
-        khoiClasses.forEach((c, idx) => {
-          if (idx > 0 && c.totalScore === khoiClasses[idx - 1].totalScore) {
-            c.rankInKhoi = khoiClasses[idx - 1].rankInKhoi;
-          } else {
-            c.rankInKhoi = idx + 1;
+
+      const scores = CLASSES.map(cls => {
+        const list = byClass[norm(cls.name)] || [];
+        const t = { SDB: 0, VANG: 0, CODO: 0, GT: 0, CONG: 0 };
+        let absentCount = 0, vangKP = 0, violationCount = 0;
+        list.forEach(i => {
+          const loai = phanLoai(i);
+          t[loai] += Math.abs(Number(i.points) || 0);
+          if (loai !== 'CONG') violationCount++;
+          if (loai === 'VANG') {
+            absentCount++;
+            if (laVangKhongPhep(i)) vangKP++;
           }
         });
+        const total = BASE_POINTS - t.SDB - t.VANG - t.CODO - t.GT + t.CONG;
+        return {
+          ...cls,
+          list,
+          sdbMinus: t.SDB, vangMinus: t.VANG, coDoMinus: t.CODO, gtMinus: t.GT, rewardPlus: t.CONG,
+          absentCount, vangKP, vangCP: absentCount - vangKP, violationCount,
+          totalScore: total,
+          avgScore: total / HE_SO_THANG_10,
+          rankInKhoi: 1
+        };
       });
 
-     
-
-     // return scores; // Trả về kết quả SAU KHI ĐÃ TÍNH LẠI XẾP HẠNG
+      ['10', '11', '12'].forEach(kh => {
+        const ks = scores.filter(c => c.khoi === kh).sort((a, b) => b.totalScore - a.totalScore);
+        ks.forEach((c, idx) => {
+          c.rankInKhoi = (idx > 0 && c.totalScore === ks[idx - 1].totalScore) ? ks[idx - 1].rankInKhoi : idx + 1;
+        });
+      });
       return scores;
     }
 
+    // ===================== HIỂN THỊ =====================
     function renderRankingTable() {
-      const selectedKhoi = document.getElementById('filter-khoi').value;
-      let scores = getCalculatedScoresWithRanks();
+      if (!dataLoaded || !cachedScores) return;
+      const selectedKhoi = $('filter-khoi').value;
+      const scores = cachedScores;
 
-      let displayClasses = scores;
-      if (selectedKhoi !== 'ALL') {
-        displayClasses = scores.filter(c => c.khoi === selectedKhoi);
-        displayClasses.sort((a, b) => a.rankInKhoi - b.rankInKhoi);
-      } else {
-        displayClasses.sort((a, b) => a.khoi.localeCompare(b.khoi) || a.rankInKhoi - b.rankInKhoi);
-      }
+      let rows = selectedKhoi === 'ALL' ? scores.slice() : scores.filter(c => c.khoi === selectedKhoi);
+      rows.sort((a, b) => a.khoi.localeCompare(b.khoi) || a.rankInKhoi - b.rankInKhoi || a.name.localeCompare(b.name, 'vi', { numeric: true }));
 
-      let totalIncidentsCount = incidents.filter(i => Number(i.week) === currentWeek).length;
-      let totalVangMinusSum = scores.reduce((sum, c) => sum + c.absentCount, 0);
-      let schoolAvgScore = scores.length > 0 ? (scores.reduce((sum, c) => sum + c.avgScore, 0) / scores.length).toFixed(2) : "10";
+      const totalViolations = scores.reduce((s, c) => s + c.violationCount, 0);
+      const totalAbsent = scores.reduce((s, c) => s + c.absentCount, 0);
+      const schoolAvg = scores.reduce((s, c) => s + c.avgScore, 0) / scores.length;
 
-      document.getElementById('stat-total-incidents').innerText = totalIncidentsCount + " LƯỢT";
-      document.getElementById('stat-total-absent').innerText = totalVangMinusSum + " BUỔI";
-      document.getElementById('stat-avg-score').innerText = schoolAvgScore + " / 10";
+      $('stat-total-incidents').innerText = totalViolations + ' LƯỢT';
+      $('stat-total-absent').innerText = totalAbsent + ' BUỔI';
+      $('stat-avg-score').innerText = schoolAvg.toFixed(2) + ' / 10';
+      $('stat-avg-label').innerText = schoolAvg >= 9 ? 'Đánh giá chung: Tốt' : schoolAvg >= 8 ? 'Đánh giá chung: Khá' : schoolAvg >= 6.5 ? 'Đánh giá chung: Trung bình' : 'Đánh giá chung: Cần cố gắng';
 
-      const tbody = document.getElementById('ranking-tbody');
-      if (displayClasses.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-6 text-slate-400 italic">Chưa có dữ liệu thi đua trong tuần này.</td></tr>`;
-        return;
-      }
+      const cell = (v, sign, color) => `<td class="py-2.5 px-2 font-bold ${v > 0 ? color : 'text-slate-400'}">${v > 0 ? sign + v : '-'}</td>`;
 
-      tbody.innerHTML = displayClasses.map((item, index) => {
-        let badgeClass = item.rankInKhoi === 1 ? 'bg-amber-100 text-amber-800 border border-amber-300' : 
-                         (item.rankInKhoi === 2 ? 'bg-slate-200 text-slate-800 border border-slate-300' : 
-                         (item.rankInKhoi === 3 ? 'bg-amber-700/20 text-amber-900 border border-amber-600/30' : 'bg-slate-100 text-slate-600'));
+      $('ranking-tbody').innerHTML = rows.map((item, index) => {
+        const badge = item.rankInKhoi === 1 ? 'bg-amber-100 text-amber-800 border border-amber-300'
+          : item.rankInKhoi === 2 ? 'bg-slate-200 text-slate-800 border border-slate-300'
+          : item.rankInKhoi === 3 ? 'bg-amber-700/20 text-amber-900 border border-amber-600/30'
+          : 'bg-slate-100 text-slate-600';
         return `
           <tr class="hover:bg-blue-50/40 transition border-b border-slate-100 text-center">
             <td class="py-2.5 px-3 font-semibold text-slate-500">${index + 1}</td>
             <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] bg-slate-100 font-bold text-slate-600">${item.khoi}</span></td>
-            <td class="py-2.5 px-4 font-bold text-blue-950 text-left cursor-pointer hover:underline text-blue-700" onclick="lookupClassDirectly('${item.name}')">${item.name}</td>
-            <td class="py-2.5 px-2 font-bold ${item.sdbMinus > 0 ? 'text-rose-600' : 'text-slate-400'}">${item.sdbMinus > 0 ? '-' + item.sdbMinus : '-'}</td>
-            <td class="py-2.5 px-2 font-bold ${item.vangMinus > 0 ? 'text-amber-600' : 'text-slate-400'}">${item.vangMinus > 0 ? '-' + item.vangMinus : '-'}</td>
-            <td class="py-2.5 px-2 font-bold ${item.coDoMinus > 0 ? 'text-red-500' : 'text-slate-400'}">${item.coDoMinus > 0 ? '-' + item.coDoMinus : '-'}</td>
-            <td class="py-2.5 px-2 font-bold ${item.gtMinus > 0 ? 'text-red-500' : 'text-slate-400'}">${item.gtMinus > 0 ? '-' + item.gtMinus : '-'}</td>
-            <td class="py-2.5 px-2 font-bold ${item.rewardPlus > 0 ? 'text-emerald-600' : 'text-slate-400'}">${item.rewardPlus > 0 ? '+' + item.rewardPlus : '-'}</td>
+            <td class="py-2.5 px-4 text-left"><button class="font-bold text-blue-700 hover:underline" onclick="lookupClassDirectly('${item.name}')">${item.name}</button></td>
+            ${cell(item.sdbMinus, '-', 'text-rose-600')}
+            ${cell(item.vangMinus, '-', 'text-amber-600')}
+            ${cell(item.coDoMinus, '-', 'text-red-500')}
+            ${cell(item.gtMinus, '-', 'text-red-500')}
+            ${cell(item.rewardPlus, '+', 'text-emerald-600')}
             <td class="py-2.5 px-3 font-extrabold text-blue-950 bg-blue-50/40">${item.totalScore}</td>
-            <!-- CỘT XẾP HẠNG THEO KHỐI (Đã loại bỏ số .00 và xóa cột thừa) -->
-            <td class="py-2.5 px-3 font-bold text-blue-900">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">
-                ${parseInt(item.rankInKhoi, 10)}
-              </span>
-            </td>
-          </tr>
-        `;
+            <td class="py-2.5 px-3 font-bold text-blue-900"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${item.rankInKhoi}</span></td>
+          </tr>`;
       }).join('');
     }
 
     function renderClassDetailView(className) {
-      const scores = getCalculatedScoresWithRanks();
-      const clsData = scores.find(c => c.name.trim().toUpperCase() === className.trim().toUpperCase()) || scores[0];
+      if (!dataLoaded || !cachedScores) return;
+      const c = cachedScores.find(x => norm(x.name) === norm(className)) || cachedScores[0];
+      const totalDeducted = c.sdbMinus + c.coDoMinus + c.vangMinus + c.gtMinus;
 
-      const classIncidents = incidents.filter(i => i.lop && i.lop.trim().toUpperCase() === className.trim().toUpperCase() && Number(i.week) === currentWeek);
+      $('class-summary-cards').innerHTML = `
+        <div class="p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl">
+          <p class="text-[10px] uppercase font-bold text-blue-800">Lớp</p>
+          <p class="text-xl font-black text-blue-950 mt-0.5">${c.name}</p>
+          <p class="text-[11px] text-slate-500">Sĩ số: ${c.ss} học sinh (Khối ${c.khoi})</p>
+        </div>
+        <div class="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl">
+          <p class="text-[10px] uppercase font-bold text-emerald-800">Điểm Thi Đua Tuần ${currentWeek}</p>
+          <p class="text-xl font-black text-emerald-700 mt-0.5">${c.totalScore} đ <span class="text-sm">(${c.avgScore.toFixed(2)}/10)</span></p>
+          <p class="text-[11px] text-emerald-600 font-semibold">Hạng ${c.rankInKhoi} Khối ${c.khoi}</p>
+        </div>
+        <div class="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl">
+          <p class="text-[10px] uppercase font-bold text-amber-800">Chuyên Cần Tuần Này</p>
+          <p class="text-xl font-black text-amber-700 mt-0.5">${c.absentCount} buổi vắng</p>
+          <p class="text-[11px] text-amber-600 font-semibold">${c.vangCP} có phép • ${c.vangKP} không phép</p>
+        </div>
+        <div class="p-3.5 bg-rose-50/70 border border-rose-200 rounded-xl">
+          <p class="text-[10px] uppercase font-bold text-rose-800">Tổng Điểm Bị Trừ</p>
+          <p class="text-xl font-black text-rose-700 mt-0.5">-${totalDeducted} đ</p>
+          <p class="text-[11px] text-rose-600 font-medium">SĐB: -${c.sdbMinus} | Cờ đỏ: -${c.coDoMinus} | Giám thị: -${c.gtMinus} | Vắng: -${c.vangMinus}${c.rewardPlus > 0 ? ' | Cộng: +' + c.rewardPlus : ''}</p>
+        </div>`;
 
-      let totalVangBuoi = 0;
-      let vangCoPhep = 0;
-      let vangKhongPhep = 0;
-
-      classIncidents.forEach(i => {
-        const textCheck = ((i.category || "") + " " + (i.note || "")).toLowerCase();
-        if (textCheck.includes("vắng")) {
-          totalVangBuoi += 1;
-          if (textCheck.includes("không phép") || textCheck.includes("kp")) {
-            vangKhongPhep += 1;
-          } else {
-            vangCoPhep += 1;
-          }
-        }
-      });
-
-      let totalDeducted = clsData.sdbMinus + clsData.coDoMinus + clsData.vangMinus + clsData.gtMinus;
-
-      const cardsContainer = document.getElementById('class-summary-cards');
-      if (cardsContainer) {
-        cardsContainer.innerHTML = `
-          <div class="p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl">
-            <p class="text-[10px] uppercase font-bold text-blue-800">Chi Đoàn / Lớp</p>
-            <p class="text-xl font-black text-blue-950 mt-0.5">${clsData.name}</p>
-            <p class="text-[11px] text-slate-500">Sĩ số: ${clsData.ss} học sinh (Khối ${clsData.khoi})</p>
-          </div>
-          <div class="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl">
-            <p class="text-[10px] uppercase font-bold text-emerald-800">Điểm Thi Đua Tuần ${currentWeek}</p>
-            <p class="text-xl font-black text-emerald-700 mt-0.5">${clsData.totalScore} đ (${Number(clsData.avgScore).toFixed(2)})</p>
-            <p class="text-[11px] text-emerald-600 font-semibold">Xếp hạng: Hạng ${clsData.rankInKhoi} Khối</p>
-          </div>
-          <div class="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl">
-            <p class="text-[10px] uppercase font-bold text-amber-800">Chuyên Cần Tuần Này</p>
-            <p class="text-xl font-black text-amber-700 mt-0.5">${totalVangBuoi} buổi vắng</p>
-            <p class="text-[11px] text-amber-600 font-semibold">${vangCoPhep} có phép • ${vangKhongPhep} không phép</p>
-          </div>
-          <div class="p-3.5 bg-rose-50/70 border border-rose-200 rounded-xl">
-            <p class="text-[10px] uppercase font-bold text-rose-800">Tổng Điểm Bị Trừ</p>
-            <p class="text-xl font-black text-rose-700 mt-0.5">-${totalDeducted} đ</p>
-            <p class="text-[11px] text-rose-600 font-medium">SĐB: -${clsData.sdbMinus} | Cờ đỏ: -${clsData.coDoMinus} | Giám thị: -${clsData.gtMinus} | Vắng: -${clsData.vangMinus}${clsData.rewardPlus > 0 ? ' | Cộng: +' + clsData.rewardPlus : ''}</p>
-          </div>
-        `;
+      const tb = $('class-incidents-tbody');
+      if (c.list.length === 0) {
+        tb.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 italic">Lớp thực hiện nề nếp rất tốt trong tuần này, không có vi phạm nào.</td></tr>`;
+        return;
       }
+      tb.innerHTML = c.list.map(i => {
+        const p = Number(i.points) || 0;
+        return `
+          <tr class="hover:bg-slate-50 border-b">
+            <td class="py-2.5 px-3 font-semibold text-blue-900">${esc(formatDateVN(i.date))}</td>
+            <td class="py-2.5 px-3 text-slate-600">${esc(i.day || '')}${i.session ? ' - ' + esc(i.session) : ''}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-800">${esc(i.student || 'Tập thể')}</td>
+            <td class="py-2.5 px-3 text-slate-700">${esc(i.category)}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 font-semibold">${esc(i.source)}</span></td>
+            <td class="py-2.5 px-3 text-center font-bold ${p > 0 ? 'text-emerald-600' : 'text-rose-600'}">${p > 0 ? '+' + p : p} đ</td>
+            <td class="py-2.5 px-3 text-slate-500">${esc(i.note || '')}</td>
+          </tr>`;
+      }).join('');
+    }
 
-      const tbodyInc = document.getElementById('class-incidents-tbody');
-      if (tbodyInc) {
-        if (classIncidents.length === 0) {
-          tbodyInc.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-slate-400 italic">Lớp thực hiện nề nếp rất tốt trong tuần này, không có vi phạm nào.</td></tr>`;
-        } else {
-          tbodyInc.innerHTML = classIncidents.map(i => `
-            <tr class="hover:bg-slate-50 border-b">
-              <td class="py-2.5 px-3 font-semibold text-blue-900">${formatDateVN(i.date)}</td>
-              <td class="py-2.5 px-3 text-slate-600">${i.day || ''} - ${i.session || ''}</td>
-              <td class="py-2.5 px-3 font-bold text-slate-800">${i.student || 'Tập thể'}</td>
-              <td class="py-2.5 px-3 text-slate-700">${i.category}</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 font-semibold">${i.source}</span></td>
-              <td class="py-2.5 px-3 text-center font-bold ${i.points > 0 ? 'text-emerald-600' : 'text-rose-600'}">${i.points > 0 ? '+' + i.points : i.points} đ</td>
-              <td class="py-2.5 px-3 text-slate-500">${i.note || ''}</td>
-            </tr>
-          `).join('');
-        }
-      }
+    function refreshAllViews() {
+      cachedScores = computeScores();
+      renderRankingTable();
+      renderClassDetailView($('select-class-lookup').value || CLASSES[0].name);
+    }
+
+    function onClassChange(name) {
+      renderClassDetailView(name);
+      updateUrl();
     }
 
     function lookupClassDirectly(className) {
-      document.getElementById('select-class-lookup').value = className;
+      $('select-class-lookup').value = className;
       switchTab('tab-class-detail');
-      renderClassDetailView(className);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchTab(tabId) {
@@ -531,24 +556,46 @@ let avg = Number((total / 32).toFixed(2));
         btn.classList.remove('border-blue-900', 'text-blue-900', 'font-semibold');
         btn.classList.add('border-transparent', 'text-slate-500', 'font-medium');
       });
-      document.getElementById(tabId).classList.remove('hidden');
-      document.getElementById('btn-' + tabId)?.classList.add('border-blue-900', 'text-blue-900', 'font-semibold');
-
-      if (tabId === 'tab-class-detail') {
-        const curLop = document.getElementById('select-class-lookup').value || '10A1';
-        renderClassDetailView(curLop);
-      }
+      $(tabId).classList.remove('hidden');
+      const b = $('btn-' + tabId);
+      b.classList.remove('border-transparent', 'text-slate-500', 'font-medium');
+      b.classList.add('border-blue-900', 'text-blue-900', 'font-semibold');
+      if (tabId === 'tab-class-detail') renderClassDetailView($('select-class-lookup').value);
+      updateUrl();
     }
 
-    function refreshAllViews() {
-      renderRankingTable();
-      const curLop = document.getElementById('select-class-lookup').value || '10A1';
-      renderClassDetailView(curLop);
+    function copyClassLink() {
+      const url = location.origin + location.pathname + `?tuan=${currentWeek}&lop=${encodeURIComponent($('select-class-lookup').value)}`;
+      const done = () => { $('copy-link-label').innerText = 'Đã sao chép'; setTimeout(() => $('copy-link-label').innerText = 'Sao chép link', 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt('Sao chép đường dẫn:', url));
+      else prompt('Sao chép đường dẫn:', url);
+    }
+
+    // Thanh tab luôn nằm ngay dưới header, kể cả khi header xuống dòng trên điện thoại
+    function syncHeaderHeight() {
+      document.documentElement.style.setProperty('--header-h', $('site-header').offsetHeight + 'px');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initWeekDropdown();
       initClassDropdown();
-      document.getElementById('select-week').value = currentWeek;
+
+      const p = new URLSearchParams(location.search);
+      const tuan = Number(p.get('tuan'));
+      currentWeek = (tuan >= TUAN_DAU && tuan <= TUAN_CUOI) ? tuan : tuanHienTai();
+      updateWeekLabels();
+
+      const lop = norm(p.get('lop'));
+      const found = CLASSES.find(c => norm(c.name) === lop);
+      if (found) {
+        $('select-class-lookup').value = found.name;
+        switchTab('tab-class-detail');
+      }
+
+      syncHeaderHeight();
+      if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe($('site-header'));
+      else window.addEventListener('resize', syncHeaderHeight);
+
       fetchFromGoogleSheets();
     });
   </script>
